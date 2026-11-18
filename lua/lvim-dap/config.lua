@@ -54,7 +54,7 @@ return {
         breakpoint_condition = "\u{f192}", -- ◉ a conditional one
         breakpoint_rejected = "\u{f057}", -- ✖ the adapter refused it
         log_point = "\u{f27b}", -- 󰍡 a logpoint (prints, never stops)
-        stopped = "➤",
+        stopped = "󰅂",
     },
     persist = {
         -- `run_last` deliberately has NO persistence option: what it holds is not serializable (a live

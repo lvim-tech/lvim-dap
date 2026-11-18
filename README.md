@@ -170,7 +170,7 @@ require("lvim-dap").setup({
         breakpoint_condition = "",
         breakpoint_rejected = "",
         log_point = "",
-        stopped = "➤",
+        stopped = "󰅂",
     },
     persist = {
         breakpoints = false, -- persist breakpoints per project root across sessions

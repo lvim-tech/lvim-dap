@@ -51,7 +51,7 @@ ADDED, never wired into the core. See |lvim-dap-adapters|.
             breakpoint_condition = "",
             breakpoint_rejected = "",
             log_point = "",
-            stopped = "➤",
+            stopped = "󰅂",
         },
         persist = { breakpoints = false },
         on_config = nil,
