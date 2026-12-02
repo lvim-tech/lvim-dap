@@ -26,25 +26,10 @@ local launchjs = require("lvim-dap.launchjs")
 local async = require("lvim-dap.async")
 local log = require("lvim-dap.log")
 
-local ok_utils, utils = pcall(require, "lvim-utils.utils")
-local ok_hl, highlight = pcall(require, "lvim-utils.highlight")
+local utils = require("lvim-utils.utils")
+local highlight = require("lvim-utils.highlight")
 
 local M = {}
-
---- Deep-merge `src` into `dst` IN PLACE — maps recurse, lists/scalars replace wholesale. A local
---- stand-in for `lvim-utils.utils.merge`, used only on the setup fallback path when lvim-utils is
---- absent, so the live `config` table is mutated (never rebound) and every reader sees the overrides.
----@param dst table
----@param src table
-local function merge_in_place(dst, src)
-    for k, v in pairs(src) do
-        if type(v) == "table" and type(dst[k]) == "table" and not vim.islist(v) then
-            merge_in_place(dst[k], v)
-        else
-            dst[k] = v
-        end
-    end
-end
 
 --- Root sessions keyed by id (the view's session tree; children hang off `session.children`).
 ---@type table<integer, lvim-dap.Session>
@@ -134,23 +119,17 @@ M.configurations = setmetatable({}, {
 
 --- Define the highlight groups + signs from the live palette. Idempotent.
 local function define_signs()
-    if ok_hl then
-        highlight.bind(function()
-            local ok_c, c = pcall(require, "lvim-utils.colors")
-            local p = ok_c and c or {}
-            return {
-                LvimDapBreakpoint = { fg = p.red or "#cb4f4f" },
-                LvimDapBreakpointCondition = { fg = p.yellow or "#af9e6b" },
-                LvimDapBreakpointRejected = { fg = p.fg_dim or p.fg or "#5a6158" },
-                LvimDapLogPoint = { fg = p.blue or "#42728b" },
-                LvimDapStopped = { fg = p.green or "#75783a", bold = true },
-                LvimDapStoppedLine = {
-                    bg = (ok_hl and highlight.blend and highlight.blend(p.green or "#75783a", p.bg or "#23292d", 0.15))
-                        or nil,
-                },
-            }
-        end)
-    end
+    highlight.bind(function()
+        local p = require("lvim-utils.colors")
+        return {
+            LvimDapBreakpoint = { fg = p.red },
+            LvimDapBreakpointCondition = { fg = p.yellow },
+            LvimDapBreakpointRejected = { fg = p.fg_dim or p.fg },
+            LvimDapLogPoint = { fg = p.blue },
+            LvimDapStopped = { fg = p.green, bold = true },
+            LvimDapStoppedLine = { bg = highlight.blend(p.green, p.bg, 0.15) },
+        }
+    end)
     local defs = {
         [STOPPED_SIGN] = { text = config.signs.stopped, texthl = "LvimDapStopped", linehl = "LvimDapStoppedLine" },
         LvimDapBreakpoint = { text = config.signs.breakpoint, texthl = "LvimDapBreakpoint" },
@@ -1075,16 +1054,7 @@ end
 --- signs, and create the :LvimDap command.
 ---@param opts LvimDapConfig?
 function M.setup(opts)
-    if ok_utils and utils.merge then
-        utils.merge(config, opts or {})
-    else
-        -- Fallback merge when lvim-utils is absent: it MUST write into the existing `config` table in
-        -- place (same semantics as lvim-utils.utils.merge — recurse maps, replace lists/scalars).
-        -- Rebinding the local (`config = vim.tbl_deep_extend(...)`) would leave every OTHER module —
-        -- breakpoints, session, the earlier upvalue captures — reading the original, un-merged table,
-        -- so e.g. `persist.breakpoints` would silently stay false.
-        merge_in_place(config, opts or {})
-    end
+    utils.merge(config, opts or {})
     log.set_level(config.log_level)
 
     -- Built-in config providers: the registered per-filetype configs + launch.json.

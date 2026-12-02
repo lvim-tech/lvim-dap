@@ -55,11 +55,7 @@ local function get_store()
     if store ~= nil then
         return store
     end
-    local ok, mod = pcall(require, "lvim-utils.store")
-    if not ok then
-        store = false
-        return nil
-    end
+    local mod = require("lvim-utils.store")
     local ok2, handle = pcall(mod.new, {
         backend = "json",
         name = "lvim-dap",
