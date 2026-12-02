@@ -21,9 +21,15 @@ local RIVALS = { dap = "nvim-dap" }
 local function check_adapters(health)
     local rows = registry.list_adapters()
     if #rows == 0 then
-        health.warn(
-            "no adapters registered — opt into a preset (require('lvim-dap').use('python')) or register your own"
-        )
+        -- With lvim-ls the adapters arrive from the server configs when a file of that language is opened, so none
+        -- this early is the normal state. Without it nothing will register one by itself.
+        if pcall(require, "lvim-ls.state") then
+            health.info("no adapters registered yet — lvim-ls registers them when a language server starts")
+        else
+            health.warn(
+                "no adapters registered — opt into a preset (require('lvim-dap').use('python')) or register your own"
+            )
+        end
         return
     end
     for _, r in ipairs(rows) do

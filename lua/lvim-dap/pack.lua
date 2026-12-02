@@ -7,6 +7,7 @@ return {
         "lvim-tech/lvim-utils",
     },
     optional = {
+        "lvim-tech/lvim-ls",
         "lvim-tech/lvim-ui",
     },
 }
