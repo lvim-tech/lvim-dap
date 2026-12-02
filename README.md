@@ -37,8 +37,11 @@ port over unchanged.
   js-debug for Node, codelldb/lldb for C/C++/Rust). Install these with your OS package manager
   or the lvim-tech **lvim-installer**.
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette, merge, persistence store)
+- [lvim-ui](https://github.com/lvim-tech/lvim-ui) (optional — the configuration chooser and input prompts)
 
 ## Installation
+
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) reads the plugin's `pack.lua` and installs what it requires by itself; with `vim.pack` or any other manager, list those dependencies yourself.
 
 With the lvim-tech **lvim-installer**, or Neovim's native `vim.pack`:
 

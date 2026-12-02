@@ -55,7 +55,7 @@ function M.check()
     if ok_utils then
         health.ok("lvim-utils found (palette + merge)")
     else
-        health.warn("lvim-utils not found — falling back to plain highlights and tbl_deep_extend")
+        health.error("lvim-utils not found — required (palette, merge, store); the plugin cannot load")
     end
 
     for mod, label in pairs(RIVALS) do

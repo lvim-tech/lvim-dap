@@ -36,6 +36,7 @@ ADDED, never wired into the core. See |lvim-dap-adapters|.
 - A debug adapter for your language on $PATH (debugpy, delve, js-debug,
   codelldb, lldb, …). Install with your OS package manager or lvim-installer.
 - lvim-utils (palette, merge, persistence store).
+- lvim-ui (optional) — the configuration chooser and input prompts.
 
 ==============================================================================
 3. SETUP                                                          *lvim-dap-setup*
