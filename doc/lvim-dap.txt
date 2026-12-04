@@ -1,4 +1,4 @@
-*lvim-dap.txt*                        A Debug Adapter Protocol client for Neovim
+*lvim-dap.txt* *lvim-dap*                        A Debug Adapter Protocol client for Neovim
 
 ==============================================================================
 CONTENTS                                                       *lvim-dap-contents*
@@ -23,7 +23,7 @@ over the adapter's stdio, a TCP socket, or a named pipe, and drives the full
 request/response + event loop — sessions, threads, stack frames, scopes,
 variables, stepping, breakpoints, evaluate/REPL, and exceptions.
 
-The companion plugin *lvim-dap-view* renders the debugger UI. lvim-dap works
+The companion plugin lvim-dap-view renders the debugger UI. lvim-dap works
 without it (breakpoint + stopped gutter signs are engine-owned).
 
 The defining trait is a PLUG-AND-PLAY ADAPTER REGISTRY: a debug adapter is
@@ -186,7 +186,7 @@ Introspection ~
     session()   sessions()   set_session({s})   status()   list_adapters()
 
 Eval ~
-    evaluate({expr} [, {context}[, {cb}]])   context: repl|hover|watch
+    evaluate({expr} [, {context}[, {cb}]])   context: `repl|hover|watch`
 
 ==============================================================================
 9. LISTENERS                                                  *lvim-dap-listeners*
